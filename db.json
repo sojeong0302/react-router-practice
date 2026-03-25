@@ -4,7 +4,7 @@
       "id": 1,
       "title": "리액트 공부하기",
       "description": "useState, useEffect 복습하고 예제 만들어보기",
-      "done": false
+      "done": true
     },
     {
       "id": 2,

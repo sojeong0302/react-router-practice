@@ -24,12 +24,12 @@ const App = () => {
   const addTodo = async (newTodo) => {
     const response = await fetch(`${BASE_URL}`, {
       method: "post",
-      header: {
+      headers: {
         "Content-Type": "application/json",
       },
-      data: JSON.stringify(newTodo),
+      body: JSON.stringify(newTodo),
     });
-    const result = response.json();
+    const result = await response.json();
     setTodos(result);
   };
 
@@ -40,7 +40,22 @@ const App = () => {
   };
 
   // TODO 2: toggleTodo 함수 (PATCH 요청 → setTodos)
-  const toggleTodo = async (id) => {};
+  const toggleTodo = async (id) => {
+    const element = todos.find((t) => t.id === id);
+    const newTodo = {
+      ...element,
+      done: !element.done,
+    };
+    const response = await fetch(`${BASE_URL}/${id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(newTodo),
+    });
+    const result = await response.json();
+    setTodos([...todos, result]);
+  };
 
   // TODO 3: deleteTodo 함수 (DELETE 요청 → setTodos)
   const deleteTodo = async (id) => {};
