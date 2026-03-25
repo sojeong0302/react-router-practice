@@ -7,40 +7,16 @@
       "done": true
     },
     {
-      "id": 2,
-      "title": "장보기",
-      "description": "우유, 계란, 빵 사오기",
-      "done": false
-    },
-    {
-      "id": 3,
-      "title": "운동하기",
-      "description": "30분 러닝 + 스트레칭",
-      "done": true
-    },
-    {
-      "id": 4,
-      "title": "라우터 과제 완료",
-      "description": "react-router-dom 실습 과제 제출하기",
-      "done": true
-    },
-    {
-      "id": 5,
-      "title": "이메일 확인",
-      "description": "중요 메일 회신하기",
-      "done": true
-    },
-    {
-      "id": 6,
-      "title": "방 청소",
-      "description": "책상 정리하고 청소기 돌리기",
-      "done": false
-    },
-    {
       "title": "코테",
-      "description": "백준 풀기",
+      "description": "백준 풀기\n",
       "done": false,
-      "id": 7
+      "id": 2
+    },
+    {
+      "title": "정처기",
+      "description": "c언어 포인터",
+      "done": false,
+      "id": 3
     }
   ]
 }

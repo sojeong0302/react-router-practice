@@ -64,10 +64,11 @@ const App = () => {
 
     setTodos(
       todos.filter(function (t) {
-        return t.id !== id;
+        return t.id !== Number(id);
       }),
     );
   };
+
   return (
     <div className="app">
       <header className="header">
