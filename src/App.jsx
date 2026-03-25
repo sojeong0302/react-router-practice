@@ -18,8 +18,26 @@ const App = () => {
       .then((data) => setTodos(data));
   }, []);
 
+  const BASE_URL = "http://localhost:4000/todos";
   // TODO 1: addTodo 함수 (POST 요청 → setTodos)
-  const addTodo = async (newTodo) => {};
+
+  const addTodo = async (newTodo) => {
+    const response = await fetch(`${BASE_URL}`, {
+      method: "post",
+      header: {
+        "Content-Type": "application/json",
+      },
+      data: JSON.stringify(newTodo),
+    });
+    const result = response.json();
+    setTodos(result);
+  };
+
+  const newTodo = {
+    title: "장보기",
+    description: "우유, 계란, 빵 사오기",
+    done: false,
+  };
 
   // TODO 2: toggleTodo 함수 (PATCH 요청 → setTodos)
   const toggleTodo = async (id) => {};
@@ -35,14 +53,18 @@ const App = () => {
       <nav className="nav">
         <NavLink
           to="/"
-          className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}
+          className={({ isActive }) =>
+            isActive ? "nav-link active" : "nav-link"
+          }
           end
         >
           홈
         </NavLink>
         <NavLink
           to="/todos"
-          className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}
+          className={({ isActive }) =>
+            isActive ? "nav-link active" : "nav-link"
+          }
         >
           할 일 목록
         </NavLink>
