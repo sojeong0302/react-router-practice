@@ -35,6 +35,12 @@
       "title": "방 청소",
       "description": "책상 정리하고 청소기 돌리기",
       "done": false
+    },
+    {
+      "title": "코테",
+      "description": "백준 풀기",
+      "done": false,
+      "id": 7
     }
   ]
 }

@@ -33,12 +33,6 @@ const App = () => {
     setTodos([...todos, result]);
   };
 
-  const newTodo = {
-    title: "장보기",
-    description: "우유, 계란, 빵 사오기",
-    done: false,
-  };
-
   // TODO 2: toggleTodo 함수 (PATCH 요청 → setTodos)
   const toggleTodo = async (id) => {
     const element = todos.find((t) => t.id === id);
