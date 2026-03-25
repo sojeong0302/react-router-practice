@@ -30,7 +30,7 @@ const App = () => {
       body: JSON.stringify(newTodo),
     });
     const result = await response.json();
-    setTodos(result);
+    setTodos([...todos, result]);
   };
 
   const newTodo = {
@@ -54,21 +54,26 @@ const App = () => {
       body: JSON.stringify(newTodo),
     });
     const result = await response.json();
-    setTodos([...todos, result]);
+    setTodos(
+      todos.map(function (t) {
+        if (t.id === id) return result;
+        return t;
+      }),
+    );
   };
 
   // TODO 3: deleteTodo 함수 (DELETE 요청 → setTodos)
   const deleteTodo = async (id) => {
-    const response = await fetch(`${BASE_URL}/2`, {
+    await fetch(`${BASE_URL}/${id}`, {
       method: "DELETE",
-      headers: {
-        "Content-Type": "application/json",
-      },
     });
-    const result = await response.json();
-    setTodos(result);
-  };
 
+    setTodos(
+      todos.filter(function (t) {
+        return t.id !== id;
+      }),
+    );
+  };
   return (
     <div className="app">
       <header className="header">
@@ -109,6 +114,7 @@ const App = () => {
             />
           </Route>
           {/* TODO 4: 404 처리 라우트 */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
     </div>

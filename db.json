@@ -7,6 +7,12 @@
       "done": true
     },
     {
+      "id": 2,
+      "title": "장보기",
+      "description": "우유, 계란, 빵 사오기",
+      "done": false
+    },
+    {
       "id": 3,
       "title": "운동하기",
       "description": "30분 러닝 + 스트레칭",
@@ -16,7 +22,7 @@
       "id": 4,
       "title": "라우터 과제 완료",
       "description": "react-router-dom 실습 과제 제출하기",
-      "done": false
+      "done": true
     },
     {
       "id": 5,
