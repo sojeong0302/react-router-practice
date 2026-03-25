@@ -7,12 +7,6 @@
       "done": true
     },
     {
-      "id": 2,
-      "title": "장보기",
-      "description": "우유, 계란, 빵 사오기",
-      "done": false
-    },
-    {
       "id": 3,
       "title": "운동하기",
       "description": "30분 러닝 + 스트레칭",

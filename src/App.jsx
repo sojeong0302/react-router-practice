@@ -58,7 +58,16 @@ const App = () => {
   };
 
   // TODO 3: deleteTodo 함수 (DELETE 요청 → setTodos)
-  const deleteTodo = async (id) => {};
+  const deleteTodo = async (id) => {
+    const response = await fetch(`${BASE_URL}/2`, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    const result = await response.json();
+    setTodos(result);
+  };
 
   return (
     <div className="app">
