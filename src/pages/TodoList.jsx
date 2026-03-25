@@ -47,7 +47,7 @@ const TodoList = ({ todos, toggleTodo }) => {
             {/* TODO 8: 상세 페이지로 이동하는 Link를 만드세요 */}
 
             <span style={{ color: "#2196f3", fontSize: "14px" }}>
-              <Link to="/todos/:id" className="nav-link">
+              <Link to={`/todos/${todo.id}`} className="nav-link">
                 상세
               </Link>
             </span>
